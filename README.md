@@ -1,35 +1,34 @@
-```markdown
 # Server Bootstrap
 
-Idempotent Bash script that provisions a production-ready Ubuntu 22.04 server with SSH hardening, firewall, Nginx, and free SSL in a single run.
+An idempotent Bash script that provisions a production-ready Ubuntu 22.04 server with SSH hardening, UFW firewall, Nginx web server, and free Let's Encrypt SSL certificate in a single run.
 
-**Live demo:** [https://tes-devops.duckdns.org](https://tes-devops.duckdns.org)
-
----
-
-## Features
-
-- Non-root `deploy` user with SSH key authentication
-- SSH hardened (custom port, root login disabled, password auth disabled)
-- UFW firewall (only required ports open)
-- Nginx serving a custom landing page
-- Let's Encrypt SSL with automatic renewal
-- Fully idempotent — safe to run multiple times
+🚀 **Live demo:** [https://tes-devops.duckdns.org](https://tes-devops.duckdns.org)
 
 ---
 
-## Quick Start
+## ✨ Features
+
+- **User Management**: Non-root `deploy` user creation with SSH key authentication and sudo access.
+- **SSH Hardening**: Custom SSH port (`2247`), root login disabled, password authentication disabled, and user restriction (`AllowUsers`).
+- **UFW Firewall**: Configures firewall rules allowing only essential ports (`2247/tcp`, `80/tcp`, `443/tcp`).
+- **Nginx Web Server**: Installs Nginx and serves a custom landing page.
+- **Let's Encrypt SSL**: Automatic SSL issuance via Certbot with auto-renewal enabled.
+- **Idempotent Execution**: Designed to be safely re-run multiple times without duplicate configurations or errors.
+
+---
+
+## ⚡ Quick Start
 
 ```bash
-# 1. Copy the script to a fresh Ubuntu 22.04 server
+# 1. Copy setup.sh to your fresh Ubuntu 22.04 server
 scp -i ~/.ssh/your-key setup.sh ubuntu@YOUR_SERVER_IP:~/
 
-# 2. SSH in and run
+# 2. Connect via SSH and execute setup.sh
 ssh -i ~/.ssh/your-key ubuntu@YOUR_SERVER_IP
 sudo bash setup.sh
 ```
 
-After the script finishes:
+After the script finishes successfully, connect via the newly hardened SSH setup:
 
 ```bash
 ssh -i ~/.ssh/your-key -p 2247 deploy@YOUR_SERVER_IP
@@ -37,34 +36,33 @@ ssh -i ~/.ssh/your-key -p 2247 deploy@YOUR_SERVER_IP
 
 ---
 
-## What the Script Does
+## 🛠️ What the Script Does
 
-| Step | Action | Purpose |
-|------|--------|---------|
-| 1 | System update + essential packages | Ensures the base system is current |
-| 2 | Create `deploy` user | Avoids working as root |
-| 3 | SSH hardening | Changes port, disables root & password auth, restricts users |
-| 4 | UFW configuration | Allows only SSH, HTTP, and HTTPS |
-| 5 | Nginx + custom page | Serves a simple landing page |
-| 6 | Let's Encrypt | Issues and auto-renews a free SSL certificate |
-
----
-
-## Idempotency
-
-The script is designed to be **idempotent** — running it multiple times produces the same result without errors or duplicate resources.
-
-This is achieved by:
-- Checking if the `deploy` user already exists before creating it
-- Using `sed` patterns that are safe to re-apply
-- Skipping certificate issuance if a valid cert already exists
-- Using `--force` flags only where necessary and non-destructive
+| Step | Action | Description |
+|:---:|:---|:---|
+| **1** | **System Updates** | Updates system package indexes and installs essential dependencies. |
+| **2** | **Deploy User Setup** | Creates the `deploy` user, configures sudo privileges, and copies SSH keys. |
+| **3** | **SSH Hardening** | Updates SSH configuration to port `2247`, disables password and root auth. |
+| **4** | **Firewall Configuration** | Configures UFW to open ports `2247`, `80`, and `443`, then enables firewall. |
+| **5** | **Nginx & Landing Page** | Installs Nginx and deploys a clean landing page displaying server info. |
+| **6** | **SSL Certificate** | Requests Let's Encrypt SSL via Certbot for HTTPS termination. |
 
 ---
 
-## Configuration
+## 🔄 Idempotency
 
-Edit the variables at the top of `setup.sh` before running:
+The script is carefully crafted to be **idempotent**, ensuring running it repeatedly produces consistent results without breaking existing services.
+
+- Verifies user existence before `useradd` calls.
+- Uses strict `sed` replacements that target exact lines safely.
+- Checks Certbot certificate status before requesting new SSL certs.
+- Idempotently manages firewall rules using UFW status checks.
+
+---
+
+## ⚙️ Configuration Options
+
+Modify configuration variables near the top of [setup.sh](file:///Users/gigl-mac/Desktop/Projects/Devops/Internship/stage1/server-bootstrap/setup.sh) before running:
 
 ```bash
 DOMAIN="tes-devops.duckdns.org"
@@ -78,23 +76,26 @@ SERVER_IP="3.254.71.68"
 
 ---
 
-## Requirements
+## 📋 Prerequisites
 
-- Fresh Ubuntu 22.04 LTS server
-- Domain pointing to the server’s public IP (DuckDNS or any DNS provider)
-- Security Group / firewall allowing ports `22` (temporary), `2247`, `80`, and `443`
-- SSH key already added to the default `ubuntu` user
+- Fresh **Ubuntu 22.04 LTS** server instance.
+- Domain name pointed to the server's public IP address.
+- Cloud Security Group/Firewall allowing inbound ports:
+  - `22` (temporary, during initial setup)
+  - `2247` (custom SSH port)
+  - `80` (HTTP)
+  - `443` (HTTPS)
+- SSH key pre-configured on default `ubuntu` user.
 
 ---
 
-## Author
+## 👤 Author
 
 **Tesleem Amuda**  
-[GitHub](https://github.com/tesddev) · [Email](mailto:tesleem.amuda@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-tesddev-181717?style=flat&logo=github)](https://github.com/tesddev) · [![Email](https://img.shields.io/badge/Email-tesleem.amuda%40gmail.com-D14836?style=flat&logo=gmail)](mailto:tesleem.amuda@gmail.com)
 
 ---
 
-## License
+## 📜 License
 
-MIT
-```
+[MIT](LICENSE)
