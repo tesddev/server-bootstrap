@@ -3,7 +3,7 @@
 An idempotent Bash script that provisions a production-ready Ubuntu 22.04 server with SSH hardening, UFW firewall, Nginx web server, and free Let's Encrypt SSL certificate in a single run.
 
 🚀 **Live demo:** [https://tes-devops.duckdns.org](https://tes-devops.duckdns.org)  
-📖 **Read the article:** [How I Automated Ubuntu Server Hardening with One Script](https://medium.com/@tesleem.amuda/how-i-automated-ubuntu-server-hardening-with-one-script-21766c2e6842?sharedUserId=tesleem.amuda)
+📖 **Read the article:** [Medium](https://medium.com/@tesleem.amuda/how-i-automated-ubuntu-server-hardening-with-one-script-21766c2e6842?sharedUserId=tesleem.amuda) • [Dev.to](https://dev.to/tesddev/how-i-automated-ubuntu-server-hardening-with-one-script-209a) • [Hashnode](https://tesddev.hashnode.dev/how-i-automated-ubuntu-server-hardening-with-one-script)
 
 ---
 
@@ -93,7 +93,7 @@ SERVER_IP="3.254.71.68"
 ## 👤 Author
 
 **Tesleem Amuda**  
-[![GitHub](https://img.shields.io/badge/GitHub-tesddev-181717?style=flat&logo=github)](https://github.com/tesddev) · [![Medium](https://img.shields.io/badge/Medium-Article-12100E?style=flat&logo=medium)](https://medium.com/@tesleem.amuda/how-i-automated-ubuntu-server-hardening-with-one-script-21766c2e6842?sharedUserId=tesleem.amuda) · [![Email](https://img.shields.io/badge/Email-tesleem.amuda%40gmail.com-D14836?style=flat&logo=gmail)](mailto:tesleem.amuda@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-tesddev-181717?style=flat&logo=github)](https://github.com/tesddev) · [![Medium](https://img.shields.io/badge/Medium-Article-12100E?style=flat&logo=medium)](https://medium.com/@tesleem.amuda/how-i-automated-ubuntu-server-hardening-with-one-script-21766c2e6842?sharedUserId=tesleem.amuda) · [![Dev.to](https://img.shields.io/badge/Dev.to-Article-0A0A0A?style=flat&logo=dev.to)](https://dev.to/tesddev/how-i-automated-ubuntu-server-hardening-with-one-script-209a) • [![Hashnode](https://img.shields.io/badge/Hashnode-Article-2962FF?style=flat&logo=hashnode)](https://tesddev.hashnode.dev/how-i-automated-ubuntu-server-hardening-with-one-script) · [![Email](https://img.shields.io/badge/Email-tesleem.amuda%40gmail.com-D14836?style=flat&logo=gmail)](mailto:tesleem.amuda@gmail.com)
 
 ---
 
